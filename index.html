@@ -2,46 +2,53 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<title>响仁和製鼓人生遊戲</title>
+<title>响仁和製鼓人生：多結局版</title>
 <style>
 body{
   margin:0;
-  font-family:"Noto Sans TC", sans-serif;
-  background:linear-gradient(135deg,#2b160c,#6b3518);
+  font-family:"Noto Sans TC",sans-serif;
+  background:linear-gradient(135deg,#2a1208,#6b3518);
   color:white;
   text-align:center;
 }
 .game{
-  max-width:850px;
-  margin:40px auto;
+  max-width:900px;
+  margin:35px auto;
   padding:30px;
-  background:rgba(0,0,0,.35);
+  background:rgba(0,0,0,.4);
   border-radius:25px;
-  box-shadow:0 0 30px #000;
+  box-shadow:0 0 30px black;
 }
-h1{color:#ffd36e; animation:glow 1.5s infinite alternate;}
-@keyframes glow{
-  from{text-shadow:0 0 5px #ffd36e;}
-  to{text-shadow:0 0 25px #ffd36e;}
-}
+h1{color:#ffd36e;}
 .drum{
   font-size:80px;
   animation:beat 1s infinite;
 }
 @keyframes beat{
-  0%,100%{transform:scale(1);}
   50%{transform:scale(1.15);}
+}
+.status{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin:20px 0;
+}
+.card{
+  background:#3b2114;
+  padding:12px 18px;
+  border-radius:12px;
 }
 button{
   display:block;
   width:85%;
-  margin:18px auto;
-  padding:16px;
+  margin:16px auto;
+  padding:15px;
   font-size:18px;
   border:none;
   border-radius:14px;
   background:#e6a23c;
-  color:#2b160c;
+  color:#2a1208;
   font-weight:bold;
   cursor:pointer;
   transition:.25s;
@@ -50,35 +57,13 @@ button:hover{
   background:#ffd36e;
   transform:scale(1.05);
 }
-.status{
-  display:flex;
-  justify-content:center;
-  gap:20px;
-  flex-wrap:wrap;
-  margin:20px 0;
-}
-.card{
-  background:#3b2114;
-  padding:12px 20px;
-  border-radius:12px;
-}
 .result{
-  font-size:26px;
+  font-size:25px;
   line-height:1.8;
 }
-.success{color:#9eff8f; animation:pop 1s infinite alternate;}
-.fail{color:#ff7777; animation:shake .4s infinite;}
-@keyframes pop{
-  from{transform:scale(1);}
-  to{transform:scale(1.08);}
-}
-@keyframes shake{
-  0%{transform:translateX(0);}
-  25%{transform:translateX(-8px);}
-  50%{transform:translateX(8px);}
-  75%{transform:translateX(-8px);}
-  100%{transform:translateX(0);}
-}
+.good{color:#9eff8f;}
+.bad{color:#ff7777;}
+.neutral{color:#ffe08a;}
 </style>
 </head>
 
@@ -86,19 +71,20 @@ button:hover{
 
 <div class="game">
   <div class="drum">🥁</div>
-  <h1>响仁和製鼓人生遊戲</h1>
+  <h1>响仁和製鼓人生：多結局版</h1>
 
   <div class="status">
     <div class="card">技藝：<span id="skill">50</span></div>
     <div class="card">聲望：<span id="fame">50</span></div>
     <div class="card">資金：<span id="money">50</span></div>
+    <div class="card">創新：<span id="innovation">50</span></div>
   </div>
 
   <div id="content">
-    <p>你出生在响仁和的王家，請陸續回答下列問題。</p>
-    <h2>面臨現代化衝擊，你會選擇？</h2>
-    <button onclick="traditional()">A. 堅持祖輩精神，繼續傳統化製鼓</button>
-    <button onclick="cheapModern()">B. 開始現代化，簡易製鼓</button>
+    <p>你出生在响仁和的王家，必須面對傳統工藝與現代社會的衝突。</p>
+    <h2>第一關：面臨現代化衝擊，你會選擇？</h2>
+    <button onclick="choose(30,10,-10,-10,'q2')">A. 堅持祖輩精神，繼續傳統化製鼓</button>
+    <button onclick="choose(-30,-30,20,20,'q2')">B. 開始現代化，簡易製鼓</button>
   </div>
 </div>
 
@@ -106,94 +92,106 @@ button:hover{
 let skill = 50;
 let fame = 50;
 let money = 50;
+let innovation = 50;
 
 function update(){
   document.getElementById("skill").innerText = skill;
   document.getElementById("fame").innerText = fame;
   document.getElementById("money").innerText = money;
+  document.getElementById("innovation").innerText = innovation;
 }
 
-function traditional(){
-  skill += 30;
-  fame += 10;
-  money -= 10;
+function choose(s,f,m,i,next){
+  skill += s;
+  fame += f;
+  money += m;
+  innovation += i;
   update();
+  window[next]();
+}
 
+function q2(){
   document.getElementById("content").innerHTML = `
-    <h2>你會因應客戶需求新增便宜製鼓方式嗎？</h2>
-    <button onclick="cheapWay()">A. 會</button>
-    <button onclick="keepOldWay()">B. 不會</button>
+    <h2>第二關：你會因應客戶需求新增便宜製鼓方式嗎？</h2>
+    <button onclick="choose(-40,-30,30,10,'q3')">A. 會，推出便宜鼓</button>
+    <button onclick="choose(25,20,-10,-5,'q3')">B. 不會，維持傳統品質</button>
   `;
 }
 
-function cheapWay(){
-  skill -= 40;
-  fame -= 30;
-  money += 20;
-  update();
-
+function q3(){
   document.getElementById("content").innerHTML = `
-    <p class="result fail">你阿公跟爸爸以你為恥。</p>
-    <button onclick="location.reload()">重新開始</button>
+    <h2>第三關：年輕人不想學傳統製鼓，你會怎麼辦？</h2>
+    <button onclick="choose(10,-10,-5,-10,'q4')">A. 只收真正吃苦的人</button>
+    <button onclick="choose(10,20,-10,25,'q4')">B. 開設體驗課程與工作坊</button>
   `;
 }
 
-function keepOldWay(){
-  skill += 20;
-  fame += 20;
-  money -= 5;
-  update();
-
+function q4(){
   document.getElementById("content").innerHTML = `
-    <h2>那你選擇什麼方式發揚响仁和？</h2>
-    <button onclick="joinTemple()">A. 加入陣頭</button>
-    <button onclick="jazzFusion()">B. 爵士鼓結合東方鼓，讓更多人聽到</button>
+    <h2>第四關：你要如何讓响仁和被更多人看見？</h2>
+    <button onclick="choose(5,-30,10,-5,'ending')">A. 加入陣頭，增加曝光</button>
+    <button onclick="choose(20,40,15,35,'ending')">B. 爵士鼓結合東方鼓，跨界演出</button>
+    <button onclick="choose(5,25,20,20,'ending')">C. 經營社群媒體，拍製鼓短影音</button>
   `;
 }
 
-function joinTemple(){
-  skill += 5;
-  fame -= 30;
-  money += 10;
-  update();
+function ending(){
+  let content = document.getElementById("content");
 
-  document.getElementById("content").innerHTML = `
-    <p class="result fail">
-    你成為89，<br>
-    你阿公跟爸爸以你為恥。
-    </p>
-    <button onclick="location.reload()">重新開始</button>
-  `;
-}
-
-function jazzFusion(){
-  skill += 30;
-  fame += 50;
-  money += 20;
-  update();
-
-  document.getElementById("content").innerHTML = `
-    <p class="result success">
-    🎉 恭喜你！<br>
-    你的樂器會登上國家音樂廳表演。
-    </p>
-    <button onclick="location.reload()">重新開始</button>
-  `;
-}
-
-function cheapModern(){
-  skill -= 30;
-  fame -= 40;
-  money -= 20;
-  update();
-
-  document.getElementById("content").innerHTML = `
-    <p class="result fail">
-    被低價市場淘汰，<br>
-    你阿公跟爸爸以你為恥。
-    </p>
-    <button onclick="location.reload()">重新開始</button>
-  `;
+  if(skill >= 100 && fame >= 100 && innovation >= 90){
+    content.innerHTML = `
+      <p class="result good">
+      🎉 結局：國家音樂廳鼓王<br>
+      你成功將東方鼓與爵士鼓結合，讓响仁和登上國家音樂廳。
+      </p>
+      <button onclick="location.reload()">重新開始</button>
+    `;
+  }
+  else if(skill >= 110 && innovation < 70){
+    content.innerHTML = `
+      <p class="result neutral">
+      🥁 結局：傳統守護者<br>
+      你保住了祖輩技藝，但市場有限，成為少數人尊敬的老派鼓師。
+      </p>
+      <button onclick="location.reload()">重新開始</button>
+    `;
+  }
+  else if(money >= 90 && skill < 60){
+    content.innerHTML = `
+      <p class="result bad">
+      💸 結局：低價市場淘汰<br>
+      你大量製作便宜鼓，但品質下降，最後被更便宜的市場淘汰。
+      </p>
+      <button onclick="location.reload()">重新開始</button>
+    `;
+  }
+  else if(fame >= 90 && innovation >= 80){
+    content.innerHTML = `
+      <p class="result good">
+      📱 結局：網紅鼓師<br>
+      你用短影音讓年輕人重新認識製鼓，响仁和成為文化品牌。
+      </p>
+      <button onclick="location.reload()">重新開始</button>
+    `;
+  }
+  else if(fame < 40){
+    content.innerHTML = `
+      <p class="result bad">
+      😭 結局：你阿公跟爸爸以你為恥<br>
+      你迷失在市場與流量中，忘記製鼓真正的精神。
+      </p>
+      <button onclick="location.reload()">重新開始</button>
+    `;
+  }
+  else{
+    content.innerHTML = `
+      <p class="result neutral">
+      🏮 結局：地方工藝小店<br>
+      你沒有大紅大紫，但仍在新莊守著一間有故事的鼓店。
+      </p>
+      <button onclick="location.reload()">重新開始</button>
+    `;
+  }
 }
 </script>
 
