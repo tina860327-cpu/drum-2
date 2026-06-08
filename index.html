@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>响仁和製鼓人生遊戲</title>
+<style>
+body{
+  margin:0;
+  font-family:"Noto Sans TC", sans-serif;
+  background:linear-gradient(135deg,#2b160c,#6b3518);
+  color:white;
+  text-align:center;
+}
+.game{
+  max-width:850px;
+  margin:40px auto;
+  padding:30px;
+  background:rgba(0,0,0,.35);
+  border-radius:25px;
+  box-shadow:0 0 30px #000;
+}
+h1{color:#ffd36e; animation:glow 1.5s infinite alternate;}
+@keyframes glow{
+  from{text-shadow:0 0 5px #ffd36e;}
+  to{text-shadow:0 0 25px #ffd36e;}
+}
+.drum{
+  font-size:80px;
+  animation:beat 1s infinite;
+}
+@keyframes beat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.15);}
+}
+button{
+  display:block;
+  width:85%;
+  margin:18px auto;
+  padding:16px;
+  font-size:18px;
+  border:none;
+  border-radius:14px;
+  background:#e6a23c;
+  color:#2b160c;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.25s;
+}
+button:hover{
+  background:#ffd36e;
+  transform:scale(1.05);
+}
+.status{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+  margin:20px 0;
+}
+.card{
+  background:#3b2114;
+  padding:12px 20px;
+  border-radius:12px;
+}
+.result{
+  font-size:26px;
+  line-height:1.8;
+}
+.success{color:#9eff8f; animation:pop 1s infinite alternate;}
+.fail{color:#ff7777; animation:shake .4s infinite;}
+@keyframes pop{
+  from{transform:scale(1);}
+  to{transform:scale(1.08);}
+}
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-8px);}
+  50%{transform:translateX(8px);}
+  75%{transform:translateX(-8px);}
+  100%{transform:translateX(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+  <div class="drum">🥁</div>
+  <h1>响仁和製鼓人生遊戲</h1>
+
+  <div class="status">
+    <div class="card">技藝：<span id="skill">50</span></div>
+    <div class="card">聲望：<span id="fame">50</span></div>
+    <div class="card">資金：<span id="money">50</span></div>
+  </div>
+
+  <div id="content">
+    <p>你出生在响仁和的王家，請陸續回答下列問題。</p>
+    <h2>面臨現代化衝擊，你會選擇？</h2>
+    <button onclick="traditional()">A. 堅持祖輩精神，繼續傳統化製鼓</button>
+    <button onclick="cheapModern()">B. 開始現代化，簡易製鼓</button>
+  </div>
+</div>
+
+<script>
+let skill = 50;
+let fame = 50;
+let money = 50;
+
+function update(){
+  document.getElementById("skill").innerText = skill;
+  document.getElementById("fame").innerText = fame;
+  document.getElementById("money").innerText = money;
+}
+
+function traditional(){
+  skill += 30;
+  fame += 10;
+  money -= 10;
+  update();
+
+  document.getElementById("content").innerHTML = `
+    <h2>你會因應客戶需求新增便宜製鼓方式嗎？</h2>
+    <button onclick="cheapWay()">A. 會</button>
+    <button onclick="keepOldWay()">B. 不會</button>
+  `;
+}
+
+function cheapWay(){
+  skill -= 40;
+  fame -= 30;
+  money += 20;
+  update();
+
+  document.getElementById("content").innerHTML = `
+    <p class="result fail">你阿公跟爸爸以你為恥。</p>
+    <button onclick="location.reload()">重新開始</button>
+  `;
+}
+
+function keepOldWay(){
+  skill += 20;
+  fame += 20;
+  money -= 5;
+  update();
+
+  document.getElementById("content").innerHTML = `
+    <h2>那你選擇什麼方式發揚响仁和？</h2>
+    <button onclick="joinTemple()">A. 加入陣頭</button>
+    <button onclick="jazzFusion()">B. 爵士鼓結合東方鼓，讓更多人聽到</button>
+  `;
+}
+
+function joinTemple(){
+  skill += 5;
+  fame -= 30;
+  money += 10;
+  update();
+
+  document.getElementById("content").innerHTML = `
+    <p class="result fail">
+    你成為89，<br>
+    你阿公跟爸爸以你為恥。
+    </p>
+    <button onclick="location.reload()">重新開始</button>
+  `;
+}
+
+function jazzFusion(){
+  skill += 30;
+  fame += 50;
+  money += 20;
+  update();
+
+  document.getElementById("content").innerHTML = `
+    <p class="result success">
+    🎉 恭喜你！<br>
+    你的樂器會登上國家音樂廳表演。
+    </p>
+    <button onclick="location.reload()">重新開始</button>
+  `;
+}
+
+function cheapModern(){
+  skill -= 30;
+  fame -= 40;
+  money -= 20;
+  update();
+
+  document.getElementById("content").innerHTML = `
+    <p class="result fail">
+    被低價市場淘汰，<br>
+    你阿公跟爸爸以你為恥。
+    </p>
+    <button onclick="location.reload()">重新開始</button>
+  `;
+}
+</script>
+
+</body>
+</html>
